@@ -71,7 +71,7 @@ looking_for: Internship in data, AI or software, in Morocco or abroad
 </td>
 <td width="33%" valign="top">
 
-**📰 News Data Platform** 🔒
+**<a href="https://github.com/Nourrafaki/news-data-platform">📰 News Data Platform</a>**
 
 `Kafka + Airflow + DuckDB`
 
@@ -82,7 +82,7 @@ looking_for: Internship in data, AI or software, in Morocco or abroad
 <tr>
 <td width="33%" valign="top">
 
-**🩺 Multi-Agent Medical System** 🔒
+**<a href="https://github.com/Nourrafaki/medical-multi-agent">🩺 Multi-Agent Medical System</a>**
 
 `LangGraph + FastAPI + MCP`
 
@@ -129,7 +129,7 @@ looking_for: Internship in data, AI or software, in Morocco or abroad
 </td>
 <td width="33%" valign="top">
 
-**📊 Data Analysis Project** 🔒
+**<a href="https://github.com/Nourrafaki/data-analysis-scikit-learn">📊 Data Analysis Project</a>**
 
 `Python + scikit-learn`
 

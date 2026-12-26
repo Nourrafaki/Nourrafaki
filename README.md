@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/banner.svg" width="846" alt="I turn raw data into usable apps. Looking for an internship in data, AI or software.">
+
 # 👋 Hi, I'm Nour Charif Rafaki
 
 ### Big Data & AI Engineering Student | Data Engineering | Full Stack Development
@@ -91,7 +93,7 @@ looking_for: Internship in data, AI or software, in Morocco or abroad
 </td>
 <td width="33%" valign="top">
 
-**🌱 Fertilizer Recognition** 🔒
+**<a href="https://github.com/Nourrafaki/fertilizer-recognition">🌱 Fertilizer Recognition</a>**
 
 `YOLOv8 + FastAPI + React`
 
@@ -100,7 +102,7 @@ looking_for: Internship in data, AI or software, in Morocco or abroad
 </td>
 <td width="33%" valign="top">
 
-**🧾 Thunder, Point of Sale** 🔒
+**<a href="https://github.com/Nourrafaki/thunder">🧾 Thunder, Point of Sale</a>**
 
 `Electron + React + SQLite`
 
@@ -111,7 +113,7 @@ looking_for: Internship in data, AI or software, in Morocco or abroad
 <tr>
 <td width="33%" valign="top">
 
-**🛒 POS Equipment Store** 🔒
+**<a href="https://github.com/Nourrafaki/caisse-ecommerce">🛒 POS Equipment Store</a>**
 
 `Django + Next.js + PostgreSQL`
 
@@ -120,7 +122,7 @@ looking_for: Internship in data, AI or software, in Morocco or abroad
 </td>
 <td width="33%" valign="top">
 
-**🌐 Nour Web** 🔒
+**<a href="https://github.com/Nourrafaki/nour-web">🌐 Nour Web</a>**
 
 `Next.js + React + Tailwind CSS`
 
@@ -139,7 +141,108 @@ looking_for: Internship in data, AI or software, in Morocco or abroad
 </tr>
 </table>
 
-🔒 Code not public yet
+### 🔍 How They Work
+
+Click a project to see its architecture and results.
+
+<details>
+<summary><b>📰 News data platform: from websites to a dashboard</b></summary>
+<br>
+
+```mermaid
+flowchart LR
+    A[4 news sites<br/>Arabic and English] --> B[Batch scraper]
+    A --> C[Kafka producer]
+    B --> D[(Bronze<br/>raw JSON, MinIO)]
+    C --> D
+    D --> E[(Silver<br/>clean, deduplicated)]
+    E --> F[(Gold<br/>aggregates, trends)]
+    F --> G[(DuckDB or<br/>PostgreSQL)]
+    G --> H[Streamlit dashboard]
+```
+
+Airflow orchestrates the steps and Docker Compose starts every service.
+
+[Open the repository](https://github.com/Nourrafaki/news-data-platform)
+
+</details>
+
+<details>
+<summary><b>🛢️ Oil price forecasting: does the model beat doing nothing?</b></summary>
+<br>
+
+```mermaid
+flowchart LR
+    A[Weekly prices] --> B[13 features]
+    B --> C[4 models]
+    C --> D[Best model]
+    D --> E[FastAPI]
+    E --> F[React dashboard]
+    G[Weekly schedule] --> A
+```
+
+| Model | RMSE ($) | R² |
+|---|---|---|
+| **Linear regression** | **6.74** | **0.489** |
+| Naive baseline, price stays the same | 6.76 | 0.486 |
+| Gradient boosting | 8.74 | 0.140 |
+| XGBoost | 8.82 | 0.124 |
+| Random forest | 9.58 | -0.035 |
+
+Barely. The best model is only marginally better than the naive baseline, so this is a demonstration of an end-to-end ML system, not a trading tool.
+
+[Open the repository](https://github.com/Nourrafaki/agent-ia-prediction-gasoil)
+
+</details>
+
+<details>
+<summary><b>🩺 Multi-agent medical assistant: a physician stays in the loop</b></summary>
+<br>
+
+```mermaid
+flowchart LR
+    P[Patient case] --> S[Supervisor]
+    S --> D[Diagnostic agent<br/>5 questions]
+    D --> M[MCP server<br/>red flag lookup]
+    S --> H[Physician review]
+    H --> R[Report agent]
+```
+
+LangGraph pauses the workflow for each patient answer, then again for the physician's opinion. Educational project only, not a medical device.
+
+[Open the repository](https://github.com/Nourrafaki/medical-multi-agent)
+
+</details>
+
+<details>
+<summary><b>🧠 Deep learning in PyTorch: rebuilt by hand to understand it</b></summary>
+<br>
+
+| Part | Result |
+|---|---|
+| LeNet-5 on MNIST | 99.09% test accuracy with 44,774 parameters |
+| Convolution written by hand | Matches PyTorch to within 0.000001 |
+| RNN, LSTM and GRU | LSTM and GRU converge faster than a simple RNN, on synthetic reviews |
+| Seq2Seq, French to English | Beam search and BLEU written from scratch, teaching demo |
+
+[Open the repository](https://github.com/Nourrafaki/-projet-deep-learning)
+
+</details>
+
+<details>
+<summary><b>📊 Data analysis with scikit-learn: the simplest model can win</b></summary>
+<br>
+
+| Dataset | Best pipeline | Accuracy | F1 |
+|---|---|---|---|
+| Titanic, 179 test passengers | Random forest, age not binned | 0.810 | 0.734 |
+| 20 Newsgroups, 2,265 test documents | Word counts + Naive Bayes | 0.821 | 0.815 (macro) |
+
+On text, word counts with Naive Bayes did as well as TF-IDF with logistic regression, within one point.
+
+[Open the repository](https://github.com/Nourrafaki/data-analysis-scikit-learn)
+
+</details>
 
 ---
 
@@ -147,7 +250,9 @@ looking_for: Internship in data, AI or software, in Morocco or abroad
 
 <div align="center">
 
-[![GitHub Streak](https://streak-stats.demolab.com/?user=Nourrafaki&theme=tokyonight)](https://git.io/streak-stats)
+<a href="https://github.com/Nourrafaki"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Nourrafaki&theme=tokyonight" alt="GitHub contributions over the last year"></a>
+
+<a href="https://github.com/Nourrafaki?tab=repositories"><img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Nourrafaki&theme=tokyonight" alt="Top languages by repository"></a> <a href="https://github.com/Nourrafaki?tab=repositories"><img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=Nourrafaki&theme=tokyonight" alt="Top languages by commit"></a>
 
 </div>
 

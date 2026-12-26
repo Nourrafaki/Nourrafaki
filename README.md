@@ -1,164 +1,187 @@
 <div align="center">
 
-# 👋 Hi, I'm Nour Charif Rafaki
+<a href="#projects"><img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/hero.svg" width="846" alt="Nour Charif Rafaki, Big Data and AI engineering student at EMSI Casablanca, looking for an internship in data, AI or software"></a>
 
-### Big Data & AI Engineering Student | Data Engineering | Full Stack Development
+<a href="mailto:nourrafaki572@gmail.com"><img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/email.svg" width="130" alt="Email me"></a> <a href="https://github.com/Nourrafaki?tab=repositories"><img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/repos.svg" width="222" alt="Browse all repositories"></a>
 
-[![Email](https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nourrafaki572@gmail.com) [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Nourrafaki)
+[Projects](#projects) · [How they work](#how-they-work) · [Skills by role](#skills-by-role) · [More projects](#more-projects)
 
 </div>
 
----
+I am a fifth-year computer engineering student (Big Data and AI) at EMSI Casablanca, with a diploma in computer networks. I build the whole path from raw data to an interface people can use, in Python and TypeScript. I am looking for an internship in Morocco or abroad.
 
-## 🚀 About Me
+## Projects
 
-```yaml
-name: Nour Charif Rafaki
-role: 5th-year Computer Engineering Student (Big Data & AI)
-school: EMSI Casablanca, Morocco
-focus: Data Engineering | Machine Learning | Full Stack Development
-looking_for: Internship in data, AI or software, in Morocco or abroad
+Click a card to open the code.
+
+<div align="center">
+
+<a href="https://github.com/Nourrafaki/news-data-platform"><img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/news.svg" width="412" alt="News data platform: Arabic and English news, scraped, cleaned and charted"></a>
+<a href="https://github.com/Nourrafaki/agent-ia-prediction-gasoil"><img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/oil.svg" width="412" alt="Oil price forecasting: 4-week forecast tested against a naive baseline"></a>
+<a href="https://github.com/Nourrafaki/medical-multi-agent"><img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/medical.svg" width="412" alt="Multi-agent medical assistant: pauses until a physician gives an opinion"></a>
+<a href="https://github.com/Nourrafaki/-projet-deep-learning"><img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/deep.svg" width="412" alt="Deep learning in PyTorch: LeNet-5 at 99.09% on MNIST"></a>
+<a href="https://github.com/Nourrafaki/data-analysis-scikit-learn"><img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/analysis.svg" width="412" alt="Data analysis with scikit-learn: tabular data and text"></a>
+<a href="#more-projects"><img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/more.svg" width="412" alt="More projects, not public, summarised below"></a>
+
+</div>
+
+## How they work
+
+Open a project to see its architecture and what it really achieves.
+
+<details>
+<summary><b>News data platform: from websites to a dashboard</b></summary>
+<br>
+
+```mermaid
+flowchart LR
+    A[4 news sites<br/>Arabic and English] --> B[Batch scraper]
+    A --> C[Kafka producer]
+    B --> D[(Bronze<br/>raw JSON, MinIO)]
+    C --> D
+    D --> E[(Silver<br/>clean, deduplicated)]
+    E --> F[(Gold<br/>aggregates, trends)]
+    F --> G[(DuckDB or<br/>PostgreSQL)]
+    G --> H[Streamlit dashboard]
 ```
 
-🎓 **Computer engineering student** with a diploma in computer networks (ISTA, 2024)<br>📊 **Data and AI**: pipelines and models, from raw data to a usable interface<br>💻 **Full stack**: web and desktop applications with Python and TypeScript
+Airflow orchestrates the steps and Docker Compose starts every service.
 
----
+[Open the repository](https://github.com/Nourrafaki/news-data-platform)
 
-## 🛠️ Tech Stack
+</details>
+
+<details>
+<summary><b>Oil price forecasting: does the model beat doing nothing?</b></summary>
+<br>
+
+```mermaid
+flowchart LR
+    A[Weekly prices] --> B[13 features]
+    B --> C[4 models]
+    C --> D[Best model]
+    D --> E[FastAPI]
+    E --> F[React dashboard]
+    G[Weekly schedule] --> A
+```
+
+| Model | RMSE ($) | R² |
+|---|---|---|
+| **Linear regression** | **6.74** | **0.489** |
+| Naive baseline, price stays the same | 6.76 | 0.486 |
+| Gradient boosting | 8.74 | 0.140 |
+| XGBoost | 8.82 | 0.124 |
+| Random forest | 9.58 | -0.035 |
+
+Barely. The best model is only marginally better than the naive baseline, so this is a demonstration of an end-to-end ML system, not a trading tool.
+
+[Open the repository](https://github.com/Nourrafaki/agent-ia-prediction-gasoil)
+
+</details>
+
+<details>
+<summary><b>Multi-agent medical assistant: a physician stays in the loop</b></summary>
+<br>
+
+```mermaid
+flowchart LR
+    P[Patient case] --> S[Supervisor]
+    S --> D[Diagnostic agent<br/>5 questions]
+    D --> M[MCP server<br/>red flag lookup]
+    S --> H[Physician review]
+    H --> R[Report agent]
+```
+
+LangGraph pauses the workflow for each patient answer, then again for the physician's opinion. Educational project only, not a medical device.
+
+[Open the repository](https://github.com/Nourrafaki/medical-multi-agent)
+
+</details>
+
+<details>
+<summary><b>Deep learning in PyTorch: rebuilt by hand to understand it</b></summary>
+<br>
+
+| Part | Result |
+|---|---|
+| LeNet-5 on MNIST | 99.09% test accuracy with 44,774 parameters |
+| Convolution written by hand | Matches PyTorch to within 0.000001 |
+| RNN, LSTM and GRU | LSTM and GRU converge faster than a simple RNN, on synthetic reviews |
+| Seq2Seq, French to English | Beam search and BLEU written from scratch, teaching demo |
+
+[Open the repository](https://github.com/Nourrafaki/-projet-deep-learning)
+
+</details>
+
+<details>
+<summary><b>Data analysis with scikit-learn: the simplest model can win</b></summary>
+<br>
+
+| Dataset | Best pipeline | Accuracy | F1 |
+|---|---|---|---|
+| Titanic, 179 test passengers | Random forest, age not binned | 0.810 | 0.734 |
+| 20 Newsgroups, 2,265 test documents | Word counts + Naive Bayes | 0.821 | 0.815 (macro) |
+
+On text, word counts with Naive Bayes did as well as TF-IDF with logistic regression, within one point.
+
+[Open the repository](https://github.com/Nourrafaki/data-analysis-scikit-learn)
+
+</details>
+
+## Skills by role
+
+Pick the role you are hiring for. Every tool listed was used in a project.
+
+<details>
+<summary><b>Data engineering</b></summary>
+<br>
+
+| Tools | Where I used them |
+|---|---|
+| Kafka, Airflow, MinIO, DuckDB, PostgreSQL, Docker | [News data platform](https://github.com/Nourrafaki/news-data-platform) |
+| pandas, scheduled retraining with APScheduler | [Oil price forecasting](https://github.com/Nourrafaki/agent-ia-prediction-gasoil) |
+
+</details>
+
+<details>
+<summary><b>Machine learning and AI</b></summary>
+<br>
+
+| Tools | Where I used them |
+|---|---|
+| PyTorch | [Deep learning in PyTorch](https://github.com/Nourrafaki/-projet-deep-learning) |
+| LangGraph, LangChain, MCP | [Multi-agent medical assistant](https://github.com/Nourrafaki/medical-multi-agent) |
+| scikit-learn, XGBoost | [Oil price forecasting](https://github.com/Nourrafaki/agent-ia-prediction-gasoil), [Data analysis](https://github.com/Nourrafaki/data-analysis-scikit-learn) |
+| YOLOv8 | Fertilizer recognition |
+
+</details>
+
+<details>
+<summary><b>Full stack development</b></summary>
+<br>
+
+| Tools | Where I used them |
+|---|---|
+| FastAPI, React, TypeScript | [Oil price forecasting](https://github.com/Nourrafaki/agent-ia-prediction-gasoil) |
+| FastAPI, React, Tailwind CSS | [Multi-agent medical assistant](https://github.com/Nourrafaki/medical-multi-agent) |
+| Django, Next.js, PostgreSQL | POS equipment store |
+| Electron, React, SQLite | Thunder, point of sale |
+
+</details>
+
+## More projects
+
+The code of these projects is not public. I can walk you through them in an interview.
+
+| Project | What it does | Built with |
+|---|---|---|
+| Fertilizer recognition | Detects 6 NPK fertilizer classes from a photo and keeps a history | YOLOv8, FastAPI, React |
+| Thunder, point of sale | Desktop till that works offline, in French and Arabic, with encrypted backups | Electron, React, SQLite |
+| POS equipment store | Catalogue, stock, quote requests and orders | Django, Next.js, PostgreSQL |
+| Nour Web | Web agency site with live demos and a quote form | Next.js, React, Tailwind CSS |
 
 <div align="center">
 
-### 💻 Languages
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-
-### 🧠 AI and Machine Learning
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-337AB7?style=for-the-badge&logo=xgboost&logoColor=white) ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langgraph&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-
-### 🔄 Data Engineering
-![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white) ![Apache Airflow](https://img.shields.io/badge/Apache_Airflow-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white) ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black) ![MinIO](https://img.shields.io/badge/MinIO-C72E49?style=for-the-badge&logo=minio&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-
-### 🌐 Web and Desktop
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white) ![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white) ![Electron](https://img.shields.io/badge/Electron-47848F?style=for-the-badge&logo=electron&logoColor=white)
-
-### 🗄️ Databases and Tools
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-
-</div>
-
----
-
-## 🎯 Featured Projects
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-**<a href="https://github.com/Nourrafaki/agent-ia-prediction-gasoil">🛢️ Oil Price Forecasting</a>**
-
-`FastAPI + React + scikit-learn`
-
-📈 4-week price forecast<br>🧪 4 models vs a naive baseline<br>🔄 Weekly retraining
-
-</td>
-<td width="33%" valign="top">
-
-**<a href="https://github.com/Nourrafaki/-projet-deep-learning">🧠 Deep Learning in PyTorch</a>**
-
-`PyTorch`
-
-🔢 LeNet-5: 99.09% on MNIST<br>🔁 RNN, LSTM, GRU, Seq2Seq<br>✍️ Convolution written by hand
-
-</td>
-<td width="33%" valign="top">
-
-**<a href="https://github.com/Nourrafaki/news-data-platform">📰 News Data Platform</a>**
-
-`Kafka + Airflow + DuckDB`
-
-🌍 Arabic and English sources<br>🥇 Bronze, Silver, Gold layers<br>📊 Streamlit dashboard
-
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-
-**<a href="https://github.com/Nourrafaki/medical-multi-agent">🩺 Multi-Agent Medical System</a>**
-
-`LangGraph + FastAPI + MCP`
-
-🤖 Specialised agents<br>👩‍⚕️ Human validation<br>⚛️ React interface
-
-</td>
-<td width="33%" valign="top">
-
-**🌱 Fertilizer Recognition** 🔒
-
-`YOLOv8 + FastAPI + React`
-
-📷 Detection from a photo<br>🏷️ 6 NPK classes<br>🗂️ Prediction history
-
-</td>
-<td width="33%" valign="top">
-
-**🧾 Thunder, Point of Sale** 🔒
-
-`Electron + React + SQLite`
-
-📴 Works offline<br>🔐 Encrypted backups<br>🌐 French and Arabic
-
-</td>
-</tr>
-<tr>
-<td width="33%" valign="top">
-
-**🛒 POS Equipment Store** 🔒
-
-`Django + Next.js + PostgreSQL`
-
-📦 Catalogue and stock<br>💬 Quote requests<br>🧾 Orders
-
-</td>
-<td width="33%" valign="top">
-
-**🌐 Nour Web** 🔒
-
-`Next.js + React + Tailwind CSS`
-
-🎨 Web agency site<br>🖥️ Live demos<br>📝 Quote request form
-
-</td>
-<td width="33%" valign="top">
-
-**<a href="https://github.com/Nourrafaki/data-analysis-scikit-learn">📊 Data Analysis Project</a>**
-
-`Python + scikit-learn`
-
-🧹 Data preprocessing<br>🧮 Modelling<br>🔍 Result analysis
-
-</td>
-</tr>
-</table>
-
-🔒 Code not public yet
-
----
-
-## 📊 GitHub Activity
-
-<div align="center">
-
-[![GitHub Streak](https://streak-stats.demolab.com/?user=Nourrafaki&theme=tokyonight)](https://git.io/streak-stats)
-
-</div>
-
----
-
-## 📫 Let's Connect
-
-<div align="center">
-
-[![Email](https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nourrafaki572@gmail.com) [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Nourrafaki)
-
-![Profile Views](https://komarev.com/ghpvc/?username=Nourrafaki&color=blueviolet&style=for-the-badge)
+<a href="mailto:nourrafaki572@gmail.com"><img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/email.svg" width="130" alt="Email me"></a> <a href="https://github.com/Nourrafaki?tab=repositories"><img src="https://raw.githubusercontent.com/Nourrafaki/Nourrafaki/main/assets/repos.svg" width="222" alt="Browse all repositories"></a>
 
 </div>
